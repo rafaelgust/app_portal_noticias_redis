@@ -13,7 +13,9 @@ class NoticiaController extends Controller
      */
     public function index()
     {
-        //
+        $noticias = Noticia::orderByDesc('created_at')->paginate(20);
+
+        return view('noticia', compact('noticias'));
     }
 
     /**
