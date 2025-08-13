@@ -15,12 +15,9 @@ class NoticiaController extends Controller
      */
     public function index()
     {
-        $noticias = [];
-        $noticias = Cache::get('noticias');
-        if ($noticias === null) {
-            $noticias = Noticia::orderByDesc('created_at')->paginate(20);
-            Cache::put('noticias', $noticias, 20);
-        }
+        $noticias = Cache::remember('noticias', 20, function () {
+            return Noticia::orderByDesc('created_at')->paginate(20);
+        });
 
         return view('noticia', compact('noticias'));
     }
