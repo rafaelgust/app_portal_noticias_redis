@@ -6,6 +6,8 @@ use App\Models\Noticia;
 use App\Http\Requests\StoreNoticiaRequest;
 use App\Http\Requests\UpdateNoticiaRequest;
 
+use Illuminate\Support\Facades\Cache;
+
 class NoticiaController extends Controller
 {
     /**
@@ -14,6 +16,13 @@ class NoticiaController extends Controller
     public function index()
     {
         $noticias = Noticia::orderByDesc('created_at')->paginate(20);
+
+        // add informação no redis
+        Cache::put('noticias', $noticias, 20);
+        // chave, valor, tempo em segundo para expiração
+
+        //recuperar a informação
+        $noticias = Cache::get('noticias');
 
         return view('noticia', compact('noticias'));
     }
