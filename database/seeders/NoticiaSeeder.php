@@ -12,6 +12,9 @@ class NoticiaSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        ini_set("memory_limit", "512M");
+        \App\Models\Noticia::factory()
+            ->count(1000)
+            ->create();
     }
 }
