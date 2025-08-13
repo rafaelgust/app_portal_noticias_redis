@@ -15,14 +15,12 @@ class NoticiaController extends Controller
      */
     public function index()
     {
-        $noticias = Noticia::orderByDesc('created_at')->paginate(20);
-
-        // add informação no redis
-        Cache::put('noticias', $noticias, 20);
-        // chave, valor, tempo em segundo para expiração
-
-        //recuperar a informação
+        $noticias = [];
         $noticias = Cache::get('noticias');
+        if ($noticias === null) {
+            $noticias = Noticia::orderByDesc('created_at')->paginate(20);
+            Cache::put('noticias', $noticias, 20);
+        }
 
         return view('noticia', compact('noticias'));
     }
